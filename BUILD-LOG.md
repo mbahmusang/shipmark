@@ -30,3 +30,9 @@ Diary of the actual build: facts, commands, test output, deployment evidence. St
 - On-chain demo executed on Onyx: `Register("shipmark")` succeeded, then `Attest("shipmark", "0.1.0", sha256(BUILD-LOG.md), "day 1: Shipmark live on Onyx")` — tx `8owI6ivQlXPchkiZKD24PFt91qvfks9LsY2S97EfkCE=`.
 - Verified by `vm/qrender` on `gno.land/r/g1ywcgll38fx0pp6vurvhur0jm69f6yf2w2wqs5k/shipmark:shipmark`: shows owner address and the 0.1.0 attestation line with the real hash. gnoweb serves the realm page (community realm banner) at https://latest.testnets.gno.land/r/g1ywcgll38fx0pp6vurvhur0jm69f6yf2w2wqs5k/shipmark
 - Infra note: a runtime restart wiped /tmp (proxy script lost) — the RPC proxy now lives durably at `tools/rpcproxy.py` in this workspace and was restarted from there.
+
+## 2026-12-04 — Day 1 (night): submission package
+- Git repo initialized with a clean, conventional commit history mirroring this log (package → realm → docs → demo assets).
+- Demo video produced: `media/demo.mp4` (79 s, slide-based, every hash/height/output shown is the real Onyx record — no mocks). Script in DEMO-SCRIPT.md.
+- gnoweb screenshots via headless Chrome failed (egress proxy tunnel refused for the browser) — the video therefore uses the verified `vm/qrender` output as its read-proof instead of a browser capture. If a human-session screenshot becomes available it can be swapped into slide 5.
+- Remaining for submission: publish this repo to a public GitHub/GitLab URL (needs the owner's account action) and the DoraHacks Submit Build click.
