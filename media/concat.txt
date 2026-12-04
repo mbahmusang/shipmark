@@ -1,0 +1,13 @@
+file 'slides/01-title.png'
+duration 8
+file 'slides/02-problem.png'
+duration 12
+file 'slides/03-deploy.png'
+duration 15
+file 'slides/04-calls.png'
+duration 15
+file 'slides/05-render.png'
+duration 15
+file 'slides/06-rules.png'
+duration 7
+file 'slides/06-rules.png'
