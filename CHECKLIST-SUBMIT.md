@@ -15,13 +15,14 @@ READY = evidence in this repo/on-chain · PENDING = outside this repo.
       via `vm/qrender`.
 - [x] Genuine Gno component — READY: realm + pure package in this repo,
       both deployed from this source.
-- [ ] Public repo link (Required field) — **PENDING**: local git complete
-      (5 commits mirroring the build); publishing needs the owner's
-      GitHub/GitLab account.
+- [x] Public repo link (Required field) — READY:
+      https://github.com/mbahmusang/shipmark (published 2026-12-05, MIT,
+      full commit history preserved).
 - [x] README — READY (`README.md`: concept, usage, enforced rules, tests).
 - [x] Demo video (Required) — READY as a file (`media/demo.mp4`, 79 s,
-      all values are the real Onyx records). Hosting link PENDING owner
-      account if the form requires a hosted URL.
+      all values are the real Onyx records). The file ships in the repo
+      (media/demo.mp4); if the form requires a hosted URL, upload is a
+      short owner step.
 - [x] Short description — READY, copy-paste draft below.
 - [x] Project name rule — "Shipmark": no "Gno" prefix, no implied
       official connection. ✓
