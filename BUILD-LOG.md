@@ -36,3 +36,59 @@ Diary of the actual build: facts, commands, test output, deployment evidence. St
 - Demo video produced: `media/demo.mp4` (79 s, slide-based, every hash/height/output shown is the real Onyx record — no mocks). Script in DEMO-SCRIPT.md.
 - gnoweb screenshots via headless Chrome failed (egress proxy tunnel refused for the browser) — the video therefore uses the verified `vm/qrender` output as its read-proof instead of a browser capture. If a human-session screenshot becomes available it can be swapped into slide 5.
 - Remaining for submission: publish this repo to a public GitHub/GitLab URL (needs the owner's account action) and the DoraHacks Submit Build click.
+
+- 2026-12-05 ~17:49 WIB — SUBMITTED to Gnome Tavern on DoraHacks: Build https://dorahacks.io/build/53326, status Under Review (verified on the hackathon Builds page). Form notes: demo video entered as direct .mp4 URL (the form rejected the GitHub blob URL as not-a-video-link); logo = Letter option. Organizer answers: Indonesia, deployer wallet g1ywcgll38fx0pp6vurvhur0jm69f6yf2w2wqs5k, heard via DoraHacks, KYC Yes. Contacts: Telegram @okydelaricha, WhatsApp backup.
+
+## 2026-12-14 — v2 audit + rebuild (resubmission for GNOT batch 2)
+- Context: organizer update (12 Dec) — builds must deploy to mainnet to be
+  judged/paid; batch 1 GNOT went to builds passing initial screening;
+  Shipmark v1 (build 53326) did not receive it (deployer has no mainnet
+  account — verified by RPC 12 Dec). Not a GPAS failure: v1 is live on
+  Onyx. Improved builds may be resubmitted as a new build before the
+  16 Dec 08:00 WIB screening cutoff; batch 2 GNOT sent 16 Dec 20:00 WIB.
+  Mainnet deploy only if batch 2 is received (never buy GNOT).
+- Self-audit of v1 found real defects, not cosmetics:
+  1. `esc()` was defined and unit-tested but NEVER called in Render —
+     project names/notes could inject arbitrary markdown links.
+  2. Realm duplicated validate/isNewer inline; the deployed
+     `shipmarklogic` package was unused by the realm.
+  3. Attestations stored as space-joined strings; no height/timestamp.
+  4. No query API (Verify/Latest), no events, no yank/transfer story.
+  5. Free-form project names (Render-path unsafe); board had 1 project,
+     1 attestation; README status stale with placeholder addresses.
+- v2 realm written at `r/shipmark2/` (realms cannot be redeployed at the
+  same path; same deployer so the GNOT wallet identity is unchanged):
+  structured records (version/hash/note/height/UTC timestamp/status),
+  imports deployed `shipmarklogic`, esc() applied to all user text
+  (incl. `|`), Verify/Latest/ProjectCount/AttestationCount, Yank
+  (visible forever, Verify refuses), Transfer, name rules [a-z0-9-]{3,32},
+  chain.Emit events. Tests: 5 realm tests pass (`gno test`, ok 2.10s;
+  dependency download step fails in this sandbox due to direct-TLS block,
+  package tests themselves pass). Panic-path tests cannot recover across
+  cross-realm calls in gno test, so rejection paths are exercised live.
+- DEPLOYED v2 to Onyx: `gno.land/r/g1ywcgll38fx0pp6vurvhur0jm69f6yf2w2wqs5k/shipmark2`
+  tx `WYv1D11BdXq8BEH3+PPz8VaS4l/9kZYjVY8xzx+f4OA=`, height 1845306,
+  gas used 20,205,310. GPAS verdict: **passed** 2026-12-14T03:12:36Z
+  (gpas.onyx.testnets.gno.land, automatic enable). Activation on-chain
+  pending at log time; seeding + resubmission follow activation.
+- README rewritten for v2 (live links, audit fixes, Verify usage,
+  retention roadmap). Commit 3474cc0 locally; GitHub push blocked at log
+  time (SSH via egress proxy reset) — retry pending.
+- GPAS ACTIVATION CONFIRMED + BOARD SEEDED (14 Dec ~11:38 WIB): qrender
+  via gnokey shows the v2 board live (note: raw abci_query hex encoding
+  from python returned empty Data even for v1 — gnokey query is the
+  reliable read path in this sandbox). Seeded 3 projects / 5 attestations
+  / 1 yank, heights 1846739-1846747: Register shipmark
+  Psm48bD1cWCJefOirEIFAxoStV8PeO52yAqcrE6MlCM=, Attest 1.0.0
+  8Th7fueU8NXlyg6psjicVU0farAQmRgo71ziTW/gDcM=, Attest 2.0.0
+  NgQ1sunkbQpoJS2mTHsaZdX7nwQE99Be6hAvDDIMd8Q=, Register slogscope
+  EDOM6PSrtqFm3dscEp10phfqsx8EGDIeHx5OBLjLj6Y=, Attest slogscope 1.0.0
+  LrNd7dUZcje8H3FawFH15yPFjv+35v1zSrI2jXGU7+U=, Register shipdigest
+  04yfQznMkqaBmOmblNBOvmNBi4FWcWhLE1keAhZh95o=, Attest 0.9.0
+  P0OFSCH/wLYhaOixP0kruMNuXfu+qyws65pNXxAUvgI=, Attest 1.0.0
+  esXqHdioMdOT5Y34cHZ/ZDD43QxtrXlUpG9Cexa42sg=, Yank 0.9.0
+  JUQyC525GzmLlGgmq1Q1hyLU+U612F2GI2D0iLRrfw0=. Negative test on-chain:
+  duplicate version 2.0.0 rejected ("version must increase").
+  qeval proofs: Verify(shipmark,2.0.0,realm-hash)=true,
+  Verify(shipdigest,0.9.0,yanked-hash)=false, Latest(shipdigest)=1.0.0.
+  Demo video v2 produced from these records: media/demo-v2.mp4.
